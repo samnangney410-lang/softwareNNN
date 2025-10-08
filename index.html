@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANK Computer Shop (Bootstrap)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Equivalent to bg-gray-100 */
+        }
+        /* Custom CSS to control page visibility, replacing Tailwind's 'hidden' utility */
+        .page-hidden {
+            display: none !important;
+        }
+        /* Style adjustments for Bootstrap components that need Tailwind's look */
+        .navbar-search {
+            background-color: #3b82f6; /* A slightly lighter blue for contrast */
+            color: white;
+            padding: .25rem 1rem .25rem .75rem;
+            border-radius: 50rem; /* pill shape */
+            border: none;
+        }
+        .navbar-search::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="bg-primary text-white p-3 sticky-top shadow">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center me-3">
+                <a href="#" onclick="showProductList()" class="text-white text-decoration-none fs-5 fw-bold">NK Computer</a>
+            </div>
+            <div class="d-none d-md-flex align-items-center flex-grow-1 justify-content-center">
+                <ul class="nav">
+                    <li class="nav-item"><a href="#" onclick="showProductList()" class="nav-link text-white">Home</a></li>
+                    <li class="nav-item"><a href="#" onclick="showProductList()" class="nav-link text-white">Brand</a></li>
+                    <li class="nav-item"><a href="#" onclick="showProductList()" class="nav-link text-white">Discounted Products</a></li>
+                    <li class="nav-item"><a href="#" onclick="showProductList()" class="nav-link text-white">All Shops</a></li>
+                </ul>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="position-relative d-none d-md-block me-3">
+                    <input type="text" placeholder="Search for items..." class="navbar-search form-control">
+                    <i class="fa-solid fa-search position-absolute end-0 top-50 translate-middle-y me-3"></i>
+                </div>
+                <div class="d-flex align-items-center cursor-pointer">
+                    <i class="fa-solid fa-shopping-cart me-1"></i>
+                    <span class="small">My cart</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="product-list-page">
+        <header class="container mt-4 px-3">
+            <div class="card shadow-lg overflow-hidden">
+                <div class="position-relative">
+                    <img src="2024-macs.jpg" alt="Shop Banner" class="w-100 object-fit-cover" style="height: 200px;">
+                    <div class="position-absolute bottom-0 start-0 m-3 p-3 rounded bg-white bg-opacity-75 backdrop-blur-sm d-flex align-items-center">
+                        <div class="flex-shrink-0 me-3 bg-light rounded-circle border border-white shadow-sm d-flex align-items-center justify-content-center fw-bold text-secondary" style="width: 64px; height: 64px; font-size: 1.25rem;">ANK</div>
+                        <div>
+                            <h2 class="h5 fw-bold mb-0">ANK Computer</h2>
+                            <div class="d-flex align-items-center text-warning small mt-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                <span class="text-secondary ms-2">(0) 10 Reviews</span>
+                            </div>
+                            <p class="small text-muted mb-0">10 Orders</p>
+                        </div>
+                        <button class="btn btn-primary ms-3 fw-semibold shadow-sm">
+                            <i class="fa-solid fa-comment-dots me-2"></i>Chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+<------!Me------>
+        <main class="container my-4">
+            <div class="row g-4">
+                <aside class="col-lg-3">
+                    <div class="card p-4 shadow-lg sticky-top" style="top: 70px;">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h3 class="h5 fw-bold mb-0">Filters</h3>
+                            <button class="btn btn-link text-primary btn-sm fw-semibold p-0">Reset</button>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="h6 fw-semibold mb-2">Categories</h4>
+                            <ul class="list-unstyled">
+                                <li class="d-flex align-items-center justify-content-between py-1">
+                                    <span class="text-secondary">Computer</span>
+                                    <span class="text-muted small">(99)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="h6 fw-semibold mb-2">Sub Category</h4>
+                            <ul class="list-unstyled">
+                                <li class="form-check py-1">
+                                    <input type="radio" id="all" name="sub-category" class="form-check-input" checked>
+                                    <label for="all" class="form-check-label text-secondary">All</label>
+                                </li>
+                                <li class="form-check py-1"><input type="radio" id="macbook-air" name="sub-category" class="form-check-input"><label for="macbook-air" class="form-check-label text-secondary">MacBook Air</label></li>
+                                <li class="form-check py-1"><input type="radio" id="macbook-pro" name="sub-category" class="form-check-input"><label for="macbook-pro" class="form-check-label text-secondary">MacBook Pro</label></li>
+                                <li class="form-check py-1"><input type="radio" id="imac" name="sub-category" class="form-check-input"><label for="imac" class="form-check-label text-secondary">iMac</label></li>
+                                <li class="form-check py-1"><input type="radio" id="mac-mini" name="sub-category" class="form-check-input"><label for="mac-mini" class="form-check-label text-secondary">Mac Mini</label></li>
+                                <li class="form-check py-1"><input type="radio" id="mac-studio" name="sub-category" class="form-check-input"><label for="mac-studio" class="form-check-label text-secondary">Mac Studio</label></li>
+                                <li class="form-check py-1"><input type="radio" id="mac-pro" name="sub-category" class="form-check-input"><label for="mac-pro" class="form-check-label text-secondary">Mac Pro</label></li>
+                                <li class="form-check py-1"><input type="radio" id="accessories" name="sub-category" class="form-check-input"><label for="accessories" class="form-check-label text-secondary">Accessories</label></li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="col-lg-9">
+                    <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3">
+                        </div>
+
+                    <div id="pagination-links" class="d-flex justify-content-center align-items-center mt-4">
+                        </div>
+                </section>
+            </div>
+        </main>
+    </div>
+<------!Me------>
+    <div id="product-detail-page" class="container mt-4 px-3 page-hidden">
+        <button onclick="showProductList()" class="btn btn-light text-secondary mb-3 fw-semibold">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
+        </button>
+        <div class="card shadow-lg p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <img id="product-image" src="" alt="Product Image" class="img-fluid rounded shadow-sm mx-auto d-block" style="max-height: 400px; object-fit: cover;">
+                </div>
+                <div class="col-md-6">
+                    <h1 id="product-title" class="fs-3 fw-bold text-dark mb-2"></h1>
+                    <p id="product-description" class="text-muted small mb-3"></p>
+                    <div class="d-flex align-items-center text-warning fs-5 mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        <span id="product-reviews" class="text-muted small ms-2"></span>
+                    </div>
+                    <div class="d-flex align-items-baseline mb-3">
+                        <span id="product-price" class="fs-1 fw-bold text-danger me-2"></span>
+                        <span id="product-old-price" class="fs-5 text-secondary text-decoration-line-through"></span>
+                    </div>
+                    <p id="product-discount" class="text-primary fw-semibold small mb-4"></p>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <input type="number" value="1" min="1" class="form-control text-center me-3" style="width: 80px;">
+                        <button class="btn btn-primary btn-lg flex-grow-1 fw-semibold">
+                            <i class="fa-solid fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-top">
+                        <h3 class="fw-bold fs-5 mb-2">Specifications</h3>
+                        <ul id="product-specs" class="text-secondary ps-4">
+                            </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="container mt-4 mb-5 px-3">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 text-center">
+            <div class="col">
+                <div onclick="showAboutUs()" class="card shadow-lg p-4 h-100 cursor-pointer text-decoration-none">
+                    <div class="fs-2 text-primary mb-3">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="fs-5 fw-semibold text-dark">About us</h3>
+                    <p class="small text-muted mt-2 mb-0">Know about our company more.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div onclick="showContactUs()" class="card shadow-lg p-4 h-100 cursor-pointer text-decoration-none">
+                    <div class="fs-2 text-primary mb-3">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="fs-5 fw-semibold text-dark">Contact Us</h3>
+                    <p class="small text-muted mt-2 mb-0">We are Here to Help</p>
+                </div>
+            </div>
+            <div class="col">
+                <div onclick="showFAQ()" class="card shadow-lg p-4 h-100 cursor-pointer text-decoration-none">
+                    <div class="fs-2 text-primary mb-3">
+                        <i class="fa-solid fa-question"></i>
+                    </div>
+                    <h3 class="fs-5 fw-semibold text-dark">FAQ</h3>
+                    <p class="small text-muted mt-2 mb-0">Get all Answers</p>
+                </div>
+            </div>
+            <div class="col">
+                <div onclick="showShippingReturns()" class="card shadow-lg p-4 h-100 cursor-pointer text-decoration-none">
+                    <div class="fs-2 text-primary mb-3">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+                    <h3 class="fs-5 fw-semibold text-dark">Shipping & Returns</h3>
+                    <p class="small text-muted mt-2 mb-0">Learn about our policies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="about-us-page" class="container mt-4 px-3 page-hidden">
+        <button onclick="showProductList()" class="btn btn-light text-secondary mb-3 fw-semibold">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
+        </button>
+        <div class="card shadow-lg p-4">
+            <h1 class="fs-3 fw-bold mb-4 text-center">About Us</h1>
+            <p class="text-secondary fs-6 mb-3">
+                Welcome to **NK Computer Shop**, your premier destination for the latest and greatest in computer technology. We are passionate about providing high-quality products and an exceptional shopping experience to our customers. Our mission is to make technology accessible and affordable for everyone, from students to professionals.
+            </p>
+            <p class="text-secondary fs-6">
+                Since our founding, we have focused on building strong relationships with our suppliers and customers. We believe in transparency, integrity, and excellent service. Thank you for choosing us!
+            </p>
+        </div>
+    </div>
+
+    <div id="contact-us-page" class="container mt-4 px-3 page-hidden">
+        <button onclick="showProductList()" class="btn btn-light text-secondary mb-3 fw-semibold">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
+        </button>
+        <div class="card shadow-lg p-4">
+            <h1 class="fs-3 fw-bold mb-4 text-center">Contact Us</h1>
+            <form class="row g-3 justify-content-center">
+                <div class="col-12 col-md-8">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control">
+                </div>
+                <div class="col-12 col-md-8">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control">
+                </div>
+                <div class="col-12 col-md-8">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" rows="4" class="form-control"></textarea>
+                </div>
+                <div class="col-12 col-md-8">
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="faq-page" class="container mt-4 px-3 page-hidden">
+        <button onclick="showProductList()" class="btn btn-light text-secondary mb-3 fw-semibold">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
+        </button>
+        <div class="card shadow-lg p-4">
+            <h1 class="fs-3 fw-bold mb-4 text-center">Frequently Asked Questions</h1>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            1. How can I track my order?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            You can track your order by clicking on the 'My Orders' section in your account. A tracking number and link will be provided once your order has shipped.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            2. What is your return policy?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            We offer a 30-day return policy for most products. Items must be in their original condition and packaging. Please see our full return policy for more details.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            3. How do I contact customer support?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            You can reach our customer support team via the contact form on this website or by calling us at [Phone Number].
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shipping-returns-page" class="container mt-4 px-3 page-hidden">
+        <button onclick="showProductList()" class="btn btn-light text-secondary mb-3 fw-semibold">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
+        </button>
+        <div class="card shadow-lg p-4">
+            <h1 class="fs-3 fw-bold mb-4 text-center">Shipping & Returns</h1>
+            <div class="row g-4">
+                <div class="col-12">
+                    <h2 class="fs-5 fw-semibold text-dark mb-2">Shipping Information</h2>
+                    <p class="text-secondary">
+                        We offer a variety of shipping options to meet your needs. All orders are processed and shipped within 1-2 business days. Estimated delivery times will be provided at checkout, depending on your selected shipping method and destination. We partner with reliable carriers to ensure your products arrive safely and on time.
+                    </p>
+                </div>
+                <div class="col-12">
+                    <h2 class="fs-5 fw-semibold text-dark mb-2">Return Policy</h2>
+                    <p class="text-secondary">
+                        We want you to be completely satisfied with your purchase. If for any reason you are not, you may return the item within 30 days of the delivery date for a full refund or exchange. All returned items must be in their original condition, with all packaging and accessories included. To initiate a return, please contact our customer support team with your order number.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+// Data for product details
+const allProducts = [
+    {
+        id: 'macbook-air-m2',
+        title: 'MacBook Air M2',
+        description: '13.6-inch Liquid Retina display, 8-core CPU, 8GB unified memory, 256GB SSD storage. The new MacBook Air is more portable than ever and features the blazing-fast M2 chip.',
+        image: 'air2.png',
+        price: '1099',
+        oldPrice: '1199',
+        reviews: '120',
+        specs: ['8-core CPU', '10-core GPU', '8GB unified memory', '256GB SSD', '13.6-inch Liquid Retina display']
+    },
+    {
+        id: 'macbook-pro-m3',
+        title: 'MacBook Pro 14-inch M3',
+        description: '14.2-inch Liquid Retina XDR display, M3 Pro chip. The MacBook Pro with M3 is a pro-level machine, offering extraordinary performance and longer battery life.',
+        image: 'pm314.jpg',
+        price: '1449',
+        oldPrice: '1599',
+        reviews: '85',
+        specs: ['11-core CPU', '14-core GPU', '18GB unified memory', '512GB SSD', '14.2-inch Liquid Retina XDR display']
+    },
+    {
+        id: 'imac-m3',
+        title: 'iMac M3',
+        description: '24-inch 4.5K Retina display, 8-core CPU, 8GB unified memory, 256GB SSD storage. The beautiful all-in-one desktop that looks great in any space, powered by Apple M3.',
+        image: 'im324.png',
+        price: '1199',
+        oldPrice: '1299',
+        reviews: '60',
+        specs: ['8-core CPU', '10-core GPU', '8GB unified memory', '256GB SSD', '24-inch 4.5K Retina display']
+    },
+    {
+        id: 'mac-mini-m2',
+        title: 'Mac Mini M2',
+        description: '8-core CPU, 10-core GPU, 8GB unified memory, 256GB SSD storage. The desktop that does it all, now with Apple M2 and an even smaller footprint.',
+        image: 'mim2.jpg',
+        price: '549',
+        oldPrice: '599',
+        reviews: '45',
+        specs: ['8-core CPU', '10-core GPU', '8GB unified memory', '256GB SSD']
+    },
+    {
+        id: 'mac-studio-m2-max',
+        title: 'Mac Studio M2 Max',
+        description: '12-core CPU, 30-core GPU, 32GB unified memory, 512GB SSD storage. Unprecedented performance and extensive connectivity for professional workflows.',
+        image: 'mim2.jpg',
+        price: '1799',
+        oldPrice: '1999',
+        reviews: '30',
+        specs: ['12-core CPU', '30-core GPU', '32GB unified memory', '512GB SSD']
+    },
+    {
+        id: 'macbook-air-m1',
+        title: 'MacBook Air M1',
+        description: '13.3-inch Retina display, 8-core CPU, 7-core GPU, 8GB unified memory, 256GB SSD storage. The iconic Air design, now with the powerful and efficient M1 chip.',
+        image: 'am1.jpg',
+        price: '899',
+        oldPrice: '999',
+        reviews: '200',
+        specs: ['8-core CPU', '7-core GPU', '8GB unified memory', '256GB SSD', '13.3-inch Retina display']
+    },
+    {
+        id: 'macbook-pro-16',
+        title: 'MacBook Pro 16-inch',
+        description: '16.2-inch Liquid Retina XDR display, M3 Pro chip. A powerhouse for creative pros, with an expansive display and incredible performance.',
+        image: 'pm316.jpg',
+        price: '2299',
+        oldPrice: '2499',
+        reviews: '75',
+        specs: ['12-core CPU', '18-core GPU', '18GB unified memory', '512GB SSD', '16.2-inch Liquid Retina XDR display']
+    },
+    {
+        id: 'mac-pro-m2-ultra',
+        title: 'Mac Pro M2 Ultra',
+        description: '24-core CPU, 76-core GPU, 128GB unified memory, 1TB SSD storage. The ultimate Mac for demanding professionals, offering massive performance and PCIe expansion.',
+        image: 'm2ultra.jpg',
+        price: '6499',
+        oldPrice: '6999',
+        reviews: '15',
+        specs: ['24-core CPU', '76-core GPU', '128GB unified memory', '1TB SSD']
+    },
+    // Adding 10 more placeholder products to demonstrate pagination
+    {
+        id: 'product-9',
+        title: 'Gaming PC',
+        description: 'High-performance gaming PC with RTX 4080 and 32GB RAM.',
+        image: 'gp.jpg',
+        price: '2599',
+        oldPrice: '2899',
+        reviews: '50',
+        specs: ['Intel Core i9', 'RTX 4080', '32GB RAM', '1TB NVMe SSD']
+    },
+    {
+        id: 'product-10',
+        title: 'Office Laptop',
+        description: 'Lightweight and powerful laptop for everyday office tasks.',
+        image: 'ol.jpg',
+        price: '799',
+        oldPrice: '899',
+        reviews: '150',
+        specs: ['Intel Core i5', '8GB RAM', '256GB SSD', '14-inch display']
+    },
+    {
+        id: 'product-11',
+        title: '4K Monitor',
+        description: '27-inch 4K UHD monitor with HDR support.',
+        image: '4k.jpg',
+        price: '349',
+        oldPrice: '399',
+        reviews: '90',
+        specs: ['27-inch', '4K UHD', 'HDR10', 'IPS Panel']
+    },
+    {
+        id: 'product-12',
+        title: 'Mechanical Keyboard',
+        description: 'RGB mechanical keyboard with cherry MX switches.',
+        image: 'mk.jpg',
+        price: '119',
+        oldPrice: '149',
+        reviews: '210',
+        specs: ['Cherry MX Blue', 'RGB Backlit', 'Aluminum Body']
+    },
+    {
+        id: 'product-13',
+        title: 'Wireless Mouse',
+        description: 'Ergonomic wireless mouse with high precision sensor.',
+        image: 'wm.jpg',
+        price: '69',
+        oldPrice: '79',
+        reviews: '180',
+        specs: ['16000 DPI', '6 Programmable Buttons', '100g weight']
+    },
+    {
+        id: 'product-14',
+        title: 'Webcam',
+        description: 'Full HD 1080p webcam with built-in microphone.',
+        image: 'wc.jpg',
+        price: '49',
+        oldPrice: '59',
+        reviews: '65',
+        specs: ['1080p at 30fps', 'Omni-directional Mic', 'USB-A connection']
+    },
+    {
+        id: 'product-15',
+        title: 'USB-C Hub',
+        description: 'Multi-port USB-C hub with HDMI, USB-A and card reader.',
+        image: 'usb.jpg',
+        price: '39',
+        oldPrice: '45',
+        reviews: '110',
+        specs: ['4K HDMI', '2x USB 3.0', 'SD/MicroSD Card Slots']
+    },
+    {
+        id: 'product-16',
+        title: 'External SSD',
+        description: 'Portable external SSD with blazing fast transfer speeds.',
+        image: 'exssd.jpg',
+        price: '99',
+        oldPrice: '129',
+        reviews: '140',
+        specs: ['1TB storage', 'USB 3.2 Gen 2', 'Read speed up to 1000MB/s']
+    },
+    {
+        id: 'product-17',
+        title: 'Graphics Tablet',
+        description: 'Professional graphics tablet for artists and designers.',
+        image: 'gb.jpg',
+        price: '299',
+        oldPrice: '349',
+        reviews: '70',
+        specs: ['16-inch display', '8192 levels of pressure sensitivity', 'Tilt support']
+    },
+    {
+        id: 'product-18',
+        title: 'Gaming Headset',
+        description: 'Immersive gaming headset with 7.1 surround sound.',
+        image: 'gh.jpg',
+        price: '89',
+        oldPrice: '109',
+        reviews: '95',
+        specs: ['7.1 surround sound', 'Noise-canceling mic', 'RGB lighting']
+    }
+];
+
+const productsPerPage = 8;
+let currentPage = 1;
+
+// Update page IDs to use 'page-hidden' class instead of 'hidden'
+const pages = ['product-list-page', 'product-detail-page', 'about-us-page', 'contact-us-page', 'faq-page', 'shipping-returns-page'];
+
+function hideAllPages() {
+    // Hide all full pages
+    pages.forEach(pageId => {
+        const pageElement = document.getElementById(pageId);
+        if (pageElement) {
+            pageElement.classList.add('page-hidden');
+        }
+    });
+}
+
+function showPage(pageId) {
+    hideAllPages();
+    const pageElement = document.getElementById(pageId);
+    if (pageElement) {
+        pageElement.classList.remove('page-hidden');
+    }
+
+    // Control visibility of the Info Cards Section, which is the last sibling section before the script tags
+    const infoCardsSection = document.querySelector('section.container');
+    if (infoCardsSection) {
+        if (pageId === 'product-list-page') {
+            infoCardsSection.classList.remove('page-hidden');
+            infoCardsSection.style.display = 'block'; // Ensure it overrides Bootstrap utilities if they hide it
+        } else {
+            infoCardsSection.classList.add('page-hidden');
+        }
+    }
+}
+
+function showProductDetail(productId) {
+    const product = allProducts.find(p => p.id === productId);
+    if (!product) {
+        console.error("Product not found:", productId);
+        return;
+    }
+
+    // Populate the detail page with product data
+    document.getElementById('product-image').src = product.image;
+    document.getElementById('product-image').alt = product.title;
+    document.getElementById('product-title').innerText = product.title;
+    document.getElementById('product-description').innerText = product.description;
+    document.getElementById('product-price').innerText = `$${product.price}`;
+    document.getElementById('product-old-price').innerText = `$${product.oldPrice}`;
+    document.getElementById('product-reviews').innerText = `(${product.reviews}) Reviews`;
+    document.getElementById('product-discount').innerText = `Save $${parseInt(product.oldPrice) - parseInt(product.price)}`;
+
+    const specsList = document.getElementById('product-specs');
+    specsList.innerHTML = '';
+    product.specs.forEach(spec => {
+        const li = document.createElement('li');
+        li.innerText = spec;
+        specsList.appendChild(li);
+    });
+    showPage('product-detail-page');
+}
+
+function createProductCard(product) {
+    // Replaced Tailwind classes with Bootstrap card/grid classes
+    const col = document.createElement('div');
+    col.className = 'col';
+
+    const card = document.createElement('div');
+    card.className = 'card shadow-sm h-100 overflow-hidden cursor-pointer product-card-hover'; // Custom hover class not strictly needed but maintained concept
+    card.setAttribute('onclick', `showProductDetail('${product.id}')`);
+    card.style.transition = 'transform 0.3s ease-in-out';
+    card.onmouseover = function() { card.style.transform = 'scale(1.05)'; };
+    card.onmouseout = function() { card.style.transform = 'scale(1)'; };
+
+    const discount = parseInt(product.oldPrice) - parseInt(product.price);
+
+    card.innerHTML = `
+        <div class="position-relative">
+            <img src="${product.image}" alt="${product.title}" class="card-img-top object-fit-cover" style="height: 160px;">
+            <div class="position-absolute top-0 end-0 mt-2 me-2 badge text-bg-primary fs-6 fw-normal">- $${discount.toFixed(2)}</div>
+        </div>
+        <div class="card-body p-3">
+            <h4 class="card-title fs-6 fw-semibold text-truncate mb-1">${product.title}</h4>
+            <p class="card-text small text-muted mb-2" style="height: 32px; overflow: hidden;">${product.description.split('.')[0] + '.'}</p>
+            <div class="d-flex align-items-center text-warning small mb-2">
+                ${'<i class="fa-solid fa-star"></i>'.repeat(4)}
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <span class="text-muted ms-1">(${product.reviews})</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="fs-5 fw-bold text-danger me-2">$${product.price}</span>
+                <span class="small text-secondary text-decoration-line-through">$${product.oldPrice}</span>
+            </div>
+        </div>
+    `;
+    col.appendChild(card);
+    return col;
+}
+
+function renderProducts(page) {
+    const productGrid = document.getElementById('product-grid');
+    if (!productGrid) return;
+
+    productGrid.innerHTML = '';
+
+    currentPage = page;
+    const startIndex = (page - 1) * productsPerPage;
+    const endIndex = startIndex + productsPerPage;
+    const productsToRender = allProducts.slice(startIndex, endIndex);
+
+    productsToRender.forEach(product => {
+        productGrid.appendChild(createProductCard(product));
+    });
+
+    renderPagination();
+}
+
+function renderPagination() {
+    const paginationContainer = document.getElementById('pagination-links');
+    if (!paginationContainer) return;
+
+    paginationContainer.innerHTML = '';
+    const totalPages = Math.ceil(allProducts.length / productsPerPage);
+
+    // Using Bootstrap pagination components
+    const ul = document.createElement('ul');
+    ul.className = 'pagination';
+
+    for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+
+        const link = document.createElement('a');
+        link.href = '#';
+        link.innerText = i;
+        link.className = 'page-link';
+
+        // Remove the onclick attribute and use a standard JS event listener
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            renderProducts(i);
+        });
+
+        li.appendChild(link);
+        ul.appendChild(li);
+    }
+    paginationContainer.appendChild(ul);
+}
+
+// Simple page view routing functions (remain mostly the same)
+function showProductList() {
+    renderProducts(1);
+    showPage('product-list-page');
+}
+
+function showAboutUs() {
+    showPage('about-us-page');
+}
+
+function showContactUs() {
+    showPage('contact-us-page');
+}
+
+function showFAQ() {
+    showPage('faq-page');
+}
+
+function showShippingReturns() {
+    showPage('shipping-returns-page');
+}
+
+// Initial page load function
+window.onload = function() {
+    showProductList();
+};
+    </script>
+</body>
+</html>
